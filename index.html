@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stranger Things — Fanpedia (con imágenes)</title>
+  <meta name="description" content="Fanpedia de Stranger Things — personajes, monstruos y su historia. Imágenes públicas desde internet.">
+  <meta name="theme-color" content="#0b0b0d">
+  <style>
+    :root{
+      --bg:#050506; --card:#0f1724; --muted:#9ca3af; --accent:#e50914;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#030303 0%, #07111a 100%);color:#eef2f7;-webkit-font-smoothing:antialiased}
+    .container{max-width:1150px;margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .logo{width:60px;height:60px;border-radius:8px;background:linear-gradient(135deg,#1b1b1f,#0a0a0c);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+    nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+    nav a{color:var(--muted);padding:8px;border-radius:8px;text-decoration:none}
+    nav a:hover{color:#fff}
+    .hero{display:flex;gap:18px;align-items:center;margin-top:26px}
+    .hero img{width:100%;max-width:420px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    section{margin-top:34px}
+    h2.section-title{color:#fff;margin:0 0 12px 0}
+    .searchbox{display:flex;gap:8px;margin-top:10px}
+    .searchbox input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+    /* cards */
+    .cards{display:grid;gap:14px}
+    @media(min-width:700px){ .cards{grid-template-columns:repeat(2,1fr)} }
+    @media(min-width:1000px){ .cards{grid-template-columns:repeat(3,1fr)} }
+    .card{background:linear-gradient(180deg,#0b1220,#07101a);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:flex;gap:12px;align-items:flex-start}
+    .thumb{width:120px;height:160px;border-radius:8px;overflow:hidden;flex:0 0 120px;background:#111}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{flex:1}
+    .meta h3{margin:0;color:#fff;font-size:18px}
+    .meta p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.4}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);font-size:12px;margin-top:8px}
+    .small{color:var(--muted);font-size:13px}
+    /* monsters */
+    .monsters{display:grid;gap:12px}
+    .monster{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}
+    .monster img{width:140px;height:90px;object-fit:cover;border-radius:8px}
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    @media(min-width:800px){ .gallery{grid-template-columns:repeat(4,1fr)} }
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    footer{margin:40px 0;color:var(--muted);text-align:center;font-size:13px}
+    .anchor{scroll-margin-top:80px}
+    .readmore{margin-top:8px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">ST</div>
+      <div class="brand">
+        <h1>Stranger Things — Fanpedia</h1>
+        <p>Personajes y monstruos — con imágenes públicas</p>
+      </div>
+      <nav>
+        <a href="#personajes">Personajes</a>
+        <a href="#monstruos">Monstruos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div style="flex:1">
+        <h2>Bienvenido al Mundo del Upside Down</h2>
+        <p class="small">Aquí tienes fichas de los personajes principales y de las entidades que aparecen en <em>Stranger Things</em>, con imágenes tomadas de recursos públicos en internet.</p>
+        <div style="margin-top:12px"><a class="btn" href="#personajes">Ver personajes</a></div>
+      </div>
+      <div>
+        <img src="https://static.wikia.nocookie.net/strangerthings/images/1/18/Group_S3.png" alt="Stranger Things">
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <h2 class="section-title">Buscar ficha</h2>
+      <div class="searchbox">
+        <input id="search" placeholder="Busca por personaje o monstruo (ej: Eleven, Vecna, Demogorgon)">
+        <button class="btn" id="searchBtn">Buscar</button>
+      </div>
+    </section>
+
+    <!-- PERSONAJES -->
+    <section id="personajes" class="anchor">
+      <h2 class="section-title">Personajes Principales</h2>
+      <div class="cards" id="people-list">
+
+        <!-- Eleven -->
+        <article class="card" id="eleven">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/8/8c/Eleven_S4.png" alt="Eleven"></div>
+          <div class="meta">
+            <h3>Eleven — Jane Hopper</h3>
+            <div class="tag">Poderes psicoquinéticos</div>
+            <p><strong>Historia breve:</strong> Jane Ives, conocida como Eleven, fue sometida a experimentos en el Laboratorio de Hawkins. Escapa y desarrolla vínculos con Mike y el grupo; su lucha contra las entidades del Upside Down es central.</p>
+            <p class="small"><strong>Apariciones:</strong> Temporadas 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Mike -->
+        <article class="card" id="mike">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/7/7a/Mike_S4.png" alt="Mike Wheeler"></div>
+          <div class="meta">
+            <h3>Mike Wheeler</h3>
+            <div class="tag">Líder del grupo</div>
+            <p><strong>Historia breve:</strong> Amigo cercano de Eleven, figura de apoyo y líder en las misiones del grupo para enfrentar lo sobrenatural.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Dustin -->
+        <article class="card" id="dustin">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/4/4d/Dustin_S4.png" alt="Dustin"></div>
+          <div class="meta">
+            <h3>Dustin Henderson</h3>
+            <div class="tag">Ingenio y humor</div>
+            <p><strong>Historia breve:</strong> Inteligente y carismático; experto en tecnología y con gran sentido del humor que ayuda al equipo.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Lucas -->
+        <article class="card" id="lucas">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/5/5d/Lucas_S3.png" alt="Lucas"></div>
+          <div class="meta">
+            <h3>Lucas Sinclair</h3>
+            <div class="tag">Táctico</div>
+            <p><strong>Historia breve:</strong> Valiente y pragmático; miembro del grupo que enfrenta al Upside Down junto a sus amigos.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Max -->
+        <article class="card" id="max">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/0/0b/Max_S4.png" alt="Max"></div>
+          <div class="meta">
+            <h3>Max Mayfield</h3>
+            <div class="tag">Valiente</div>
+            <p><strong>Historia breve:</strong> Patinadora que afronta traumas personales y se convierte en apoyo emocional clave para el grupo.</p>
+            <p class="small"><strong>Apariciones:</strong> 2–4.</p>
+          </div>
+        </article>
+
+        <!-- Will -->
+        <article class="card" id="will">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/7/7f/Will_S3.png" alt="Will"></div>
+          <div class="meta">
+            <h3>Will Byers</h3>
+            <div class="tag">Conexión al Upside Down</div>
+            <p><strong>Historia breve:</strong> Su desaparición revela la existencia del Upside Down; su sensibilidad al mundo alterno persiste.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Joyce -->
+        <article class="card" id="joyce">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/5/5e/Joyce_S4.png" alt="Joyce"></div>
+          <div class="meta">
+            <h3>Joyce Byers</h3>
+            <div class="tag">Determinada</div>
+            <p><strong>Historia breve:</strong> Madre de Will; su persistencia fue clave para descubrir la verdad sobre el Upside Down.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Hopper -->
+        <article class="card" id="hopper">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/3/3e/Hopper_S4.png" alt="Hopper"></div>
+          <div class="meta">
+            <h3>Jim Hopper</h3>
+            <div class="tag">Protector</div>
+            <p><strong>Historia breve:</strong> Jefe de policía, protector de Eleven y pieza fundamental en la defensa de Hawkins frente a las amenazas.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Nancy -->
+        <article class="card" id="nancy">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/a/ab/Nancy_S3.png" alt="Nancy"></div>
+          <div class="meta">
+            <h3>Nancy Wheeler</h3>
+            <div class="tag">Investigadora</div>
+            <p><strong>Historia breve:</strong> Periodista aficionada que indaga en los secretos del laboratorio y del Upside Down.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Steve -->
+        <article class="card" id="steve">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/2/2d/Steve_S3.png" alt="Steve"></div>
+          <div class="meta">
+            <h3>Steve Harrington</h3>
+            <div class="tag">Protector</div>
+            <p><strong>Historia breve:</strong> Evoluciona de novio a protector/mentor del grupo; muy querido por su arco de redención.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Jonathan -->
+        <article class="card" id="jonathan">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/3/32/Jonathan_S3.png" alt="Jonathan"></div>
+          <div class="meta">
+            <h3>Jonathan Byers</h3>
+            <div class="tag">Protector</div>
+            <p><strong>Historia breve:</strong> Hermano de Will, serio y comprometido con descubrir la verdad y proteger a su familia.</p>
+            <p class="small"><strong>Apariciones:</strong> 1–4.</p>
+          </div>
+        </article>
+
+        <!-- Robin -->
+        <article class="card" id="robin">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/6/6a/Robin_S3.png" alt="Robin"></div>
+          <div class="meta">
+            <h3>Robin Buckley</h3>
+            <div class="tag">Astuta</div>
+            <p><strong>Historia breve:</strong> Inteligente y perspicaz; ayuda a descifrar códigos y a descubrir secretos en la temporada 3 y posteriores.</p>
+            <p class="small"><strong>Apariciones:</strong> 3–4.</p>
+          </div>
+        </article>
+
+        <!-- Billy -->
+        <article class="card" id="billy">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/e/e8/Billy_Hargrove_S2.png" alt="Billy"></div>
+          <div class="meta">
+            <h3>Billy Hargrove</h3>
+            <div class="tag">Antagonista humano</div>
+            <p><strong>Historia breve:</strong> Adolescente conflictivo que en S3 es poseído y controlado por el Mind Flayer; su arco trágico culmina con un sacrificio inesperado.</p>
+            <p class="small"><strong>Apariciones:</strong> 2–3.</p>
+          </div>
+        </article>
+
+        <!-- Erica -->
+        <article class="card" id="erica">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/0/05/Erica_S3.png" alt="Erica"></div>
+          <div class="meta">
+            <h3>Erica Sinclair</h3>
+            <div class="tag">Ingeniosa</div>
+            <p><strong>Historia breve:</strong> Hermana de Lucas; aporta humor y valentía; juega un papel activo en la temporada 3 y en adelante.</p>
+            <p class="small"><strong>Apariciones:</strong> 3–4.</p>
+          </div>
+        </article>
+
+        <!-- Kali / 008 -->
+        <article class="card" id="kali">
+          <div class="thumb"><img src="https://static.wikia.nocookie.net/strangerthings/images/3/32/Kali_S2.png" alt="Kali / 008"></div>
+          <div class="meta">
+            <h3>Kali Prasad / 008</h3>
+            <div class="tag">Poderes ilusorios</div>
+            <p><strong>Historia breve:</strong> Otra niña con habilidades experimentales, conocida como 008; tiene la habilidad de proyectar ilusiones y buscar venganza contra los responsables del laboratorio.</p>
+            <p class="small"><strong>Apariciones:</strong> 2.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MONSTRUOS -->
+    <section id="monstruos" class="anchor">
+      <h2 class="section-title">Monstruos y Entidades del Upside Down</h2>
+      <div class="monsters" id="monster-list">
+
+        <div class="monster" id="demogorgon">
+          <img src="https://static.wikia.nocookie.net/strangerthings/images/6/6b/Demogorgon_S1.png" alt="Demogorgon">
+          <div>
+            <h3>Demogorgon</h3>
+            <p><strong>Descripción:</strong> Depredador humanoide del Upside Down con una cabeza-pétalo que se abre. Antagonista principal en la temporada 1.</p>
+            <p class="small"><strong>Primera aparición:</strong> Temporada 1.</p>
+          </div>
+        </div>
+
+        <div class="monster" id="demodog">
+          <img src="https://static.wikia.nocookie.net/strangerthings/images/5/5c/Demodog_S2.png" alt="Demodog">
+          <div>
+            <h3>Demodog</h3>
+            <p><strong>Descripción:</strong> Forma juvenil del Demogorgon; actúa en manadas y representa la propagación de la amenaza desde el Upside Down.</p>
+            <p class="small"><strong>Primera aparición:</strong> Temporada 2.</p>
+          </div>
+        </div>
+
+        <div class="monster" id="mindflayer">
+          <img src="https://static.wikia.nocookie.net/strangerthings/images/1/13/Mind_Flayer_S3.png" alt="Mind Flayer">
+          <div>
+            <h3>Mind Flayer (El Sombrío)</h3>
+            <p><strong>Descripción:</strong> Entidad inteligente y colosal que controla y corrompe seres humanos y criaturas, intentando expandirse al mundo real.</p>
+            <p class="small"><strong>Primera aparición:</strong> Temporadas 2–3 (actúa como fuerza mayor).</p>
+          </div>
+        </div>
+
+        <div class="monster" id="vecna">
+          <img src="https://static.wikia.nocookie.net/strangerthings/images/2/2f/Vecna_S4.png" alt="Vecna">
+          <div>
+            <h3>Vecna</h3>
+            <p><strong>Descripción:</strong> Entidad psíquica que manipula traumas para crear brechas entre mundos; antagonista central en la temporada 4.</p>
+            <p class="small"><strong>Primera gran aparición:</strong> Temporada 4.</p>
+          </div>
+        </div>
+
+        <div class="monster" id="flayer-hive">
+          <img src="https://images.unsplash.com/photo-1601758123927-4b3b1e8e9d2b?q=80&w=1000&auto=format&fit=crop" alt="Horda / Hive">
+          <div>
+            <h3>Horda / Esporas y Enredaderas</h3>
+            <p><strong>Descripción:</strong> Materia orgánica del Upside Down: esporas, raíces y masas que corrompen y crean nidos; extensión del Mind Flayer.</p>
+            <p class="small"><strong>Apariciones:</strong> Varias temporadas.</p>
+          </div>
+        </div>
+
+        <div class="monster" id="shadowmonster">
+          <img src="https://static.wikia.nocookie.net/strangerthings/images/9/9a/Shadow_Monster.png" alt="Shadow Monster">
+          <div>
+            <h3>Shadow Monster</h3>
+            <p><strong>Descripción:</strong> Nombre coloquial para referirse a la presencia oscura y ambiental vinculada al Upside Down; evoluciona en concepto hacia el Mind Flayer.</p>
+            <p class="small">Apariciones conceptuales y ambientales.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+      <h2 class="section-title">Galería (imágenes desde internet)</h2>
+      <div class="gallery">
+        <img src="https://static.wikia.nocookie.net/strangerthings/images/1/18/Group_S3.png" alt="Grupo">
+        <img src="https://static.wikia.nocookie.net/strangerthings/images/9/97/Hopper_and_Eleven.png" alt="Hopper y Eleven">
+        <img src="https://static.wikia.nocookie.net/strangerthings/images/8/80/Vecna_scene.png" alt="Vecna">
+        <img src="https://static.wikia.nocookie.net/strangerthings/images/2/2b/Demogorgon_scene.png" alt="Demogorgon">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto">
+      <h2 class="section-title">Créditos y contacto</h2>
+      <p class="small">Fansite no oficial. Imágenes públicas obtenidas de wikis y recursos en línea (Wikia / static.wikia.nocookie.net y otros). Contenidos y personajes pertenecen a Netflix y a sus creadores.</p>
+      <p class="small">¿Quieres que agregue más personajes secundarios o que exporte esta web en un ZIP listo para publicar? Dime y lo hago.</p>
+    </section>
+
+    <footer>
+      © Stranger Things — Fanpedia no oficial. Diseñado para uso personal/educativo.
+    </footer>
+  </div>
+
+  <script>
+    // Buscador simple
+    document.getElementById('searchBtn').addEventListener('click', ()=> {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      if(!q) return alert('Escribe algo para buscar.');
+      const possible = Array.from(document.querySelectorAll('.card, .monster'));
+      let found = null;
+      for(const el of possible){
+        const txt = el.textContent.toLowerCase();
+        if(txt.includes(q)){
+          found = el; break;
+        }
+      }
+      if(!found){ alert('No se encontró: ' + q); return; }
+      found.scrollIntoView({behavior:'smooth', block:'center'});
+      found.style.transition = 'box-shadow 0.3s ease';
+      const orig = found.style.boxShadow;
+      found.style.boxShadow = '0 0 30px 8px rgba(233,9,20,0.18)';
+      setTimeout(()=> found.style.boxShadow = orig, 1600);
+    });
+  </script>
+</body>
+</html>
